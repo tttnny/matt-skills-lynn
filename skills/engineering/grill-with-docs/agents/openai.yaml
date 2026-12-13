@@ -1,0 +1,5 @@
+interface:
+  display_name: "结合文档追问"
+  short_description: "追问设计方案并同步写好文档"
+policy:
+  allow_implicit_invocation: false
