@@ -8,10 +8,9 @@ disable-model-invocation: true
 
 揭示架构上的摩擦点，提出**深化机会（deepening opportunities）**：把浅模块重构为深模块的改造。目标是提升可测试性和 AI 可导航性。
 
-这条命令以项目的领域模型为_依据_，并建立在共享的设计词汇之上：
+这条命令建立在共享的设计词汇之上：
 
 - 调用 Skill tool 并传入 "codebase-design"，获取架构词汇（**模块（module）**、**接口（interface）**、**深度（depth）**、**接缝（seam）**、**适配器（adapter）**、**杠杆（leverage）**、**局部性（locality）**）及其原则（删除测试（the deletion test）、"接口即测试面（the interface is the test surface）"、"一个适配器等于假设接缝，两个等于真实接缝（one adapter = hypothetical seam, two = real）"）。在每条建议中严格使用这些术语，不要跑偏到"组件（component）"、"服务（service）"、"API"或"边界（boundary）"。
-- `GLOSSARY.md` 中的领域语言为好的接缝命名；`docs/adr/` 中的 ADR 记录了这条命令不应重新争议的决定。
 
 ## 流程
 
@@ -21,8 +20,6 @@ disable-model-invocation: true
 
 - 如果用户指明了一个方向（某个模块、子系统或痛点），直接采用，跳过下面的推断。
 - 否则，回溯一段较长的提交历史（`git log --oneline`），找出代码库的热点，也就是反复出现的文件和区域，让这些路径优先吸引你的注意。如果改动分散、没有明显热点，就扩大范围。
-
-先阅读项目的领域词汇表（`GLOSSARY.md`）以及你要改动领域中已有的 ADR。
 
 然后启动一个带全新上下文窗口的子代理来通读代码库。不要遵循死板的启发式规则，要自然地探索，并记录你遇到摩擦的地方：
 
@@ -51,21 +48,12 @@ disable-model-invocation: true
 
 报告以**首选推荐**一节结尾：你会先处理哪个候选项，为什么。
 
-**领域用 `GLOSSARY.md` 的词汇，架构用 `/codebase-design` 的词汇。** 如果 `GLOSSARY.md` 定义了"Order"，就说"Order 接入模块"，而不是"FooBarHandler"，也不是"Order 服务"。
-
-**ADR 冲突**：如果某个候选项与现有 ADR 矛盾，只有当摩擦足够真实、值得重新审视该 ADR 时才提出来。在卡片中清楚标注（例如警示框：_"与 ADR-0007 矛盾，但值得重新讨论，因为……"_）。不要把 ADR 禁止的每一种理论上的重构都列出来。
-
 完整的 HTML 骨架、图表模式和样式指南见 [HTML-REPORT.md](HTML-REPORT.md)。
 
 暂时不要提出接口方案。文件写好后，询问用户："你想深入其中哪一个？"
 
 ### 3. 追问循环
 
-用户选定候选项后，调用 Skill tool 两次，分别传入 "grilling" 和 "domain-modeling"。和他们一起走决策树：约束、依赖、深化后模块的形状、接缝背后是什么、哪些测试能保留。
+用户选定候选项后，调用 Skill tool 并传入 "grilling"。和他们一起走决策树：约束、依赖、深化后模块的形状、接缝背后是什么、哪些测试能保留。
 
-随着决定逐渐清晰，副作用会就地发生：
-
-- **用 `GLOSSARY.md` 中没有的概念给深化后的模块命名？** 把这个术语加进 `GLOSSARY.md`。如果文件不存在，就按需创建。
-- **在对话中厘清了一个模糊术语？** 当场更新 `GLOSSARY.md`。
-- **用户以关键的理由否决了候选项？** 提议写一个 ADR，措辞是：_"要我把它记成 ADR，这样以后的架构审查就不会再提同样的建议吗？"_ 只有当未来的探索者确实需要这个理由来避免重复建议时才提议；跳过那些临时性的理由（"现在不值得"）和不言自明的理由。
 - **想探索深化后模块的备选接口？** 调用 Skill tool 并传入 "codebase-design"，使用其中的 design-it-twice 并行子代理模式。
